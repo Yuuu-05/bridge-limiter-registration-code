@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+outputs/
+results/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+
+models/*.pt
+models/*.pth
+models/*.ckpt
+models/*.onnx
+models/*.bin

@@ -1,0 +1,14 @@
+论文系统流程图生成报告
+========================================
+
+生成的图片文件:
+  ✅ yolo: paper_figures\1_yolo_detection_with_bbox.png
+  ✅ roi: paper_figures\2_frustum_roi_pointcloud.png
+  ✅ target: paper_figures\3_target_semantic_segmentation.png
+  ✅ registration: paper_figures\4_registration_result.png
+
+图片说明:
+  1. YOLO检测图像: 显示2D图像中YOLO检测到的目标边界框
+  2. Frustum ROI点云: 基于2D检测框反投影生成的3D视锥ROI切割结果
+  3. 目标语义切割: CAD模型根据ROI配置进行语义切割的结果
+  4. 配准结果: 最终鲁棒配准算法的点云对齐结果
