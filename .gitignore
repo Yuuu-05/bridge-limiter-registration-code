@@ -13,3 +13,8 @@ models/*.pth
 models/*.ckpt
 models/*.onnx
 models/*.bin
+!models/best_2Drgb.pt
+!models/best_second.pt
+.env.*
+!.env.example
+.venv/

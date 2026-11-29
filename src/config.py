@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+import os
+
 import open3d as o3d
 import numpy as np
 from pathlib import Path
@@ -11,7 +13,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # --- 常用路径配置 ---
 # 数据与模型所在的根目录。
-DATA_DIR = PROJECT_ROOT / 'data'
+DATA_DIR = Path(os.environ['BRIDGE_DATA_DIR']).expanduser().resolve() if os.environ.get('BRIDGE_DATA_DIR') else PROJECT_ROOT / 'data'
 MODELS_DIR = PROJECT_ROOT / 'models'
 
 # 源数据文件夹（可在 main.py 中选择使用）。
@@ -125,7 +127,6 @@ SIMPLE_LOG_OUTPUT = True
 
 # --- GPU 加速配置 ---
 # 自动检测CUDA可用性（torch为可选依赖）
-import os
 
 try:
     import torch

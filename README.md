@@ -25,6 +25,7 @@
 │   ├── ruben回测_fail/      # 部分失败数据
 │   └── 成绵箱梁删上面背面.ply (目标模型)
 ├── models/                 # 存放YOLO钢筋模型和3D包围盒位姿文件
+│   ├── best_second.pt      # 当前默认权重
 │   ├── best_2Drgb.pt
 │   └── relative_bbox_poses_and_dims_删上面背面模型.json
 ├── src/                    # 核心源代码目录
@@ -36,54 +37,36 @@
 │   │   ├── geometry_utils.py  #灰度图与理论框生成
 │   │   └── visualization_utils.py  #可视化生成
 │   ├── config.py           # 全局配置文件
-│   ├── main.py             # 主程序入口
-│   └── run_3d_2d_verification.py (原始脚本，可单独运行)
+│   └── main.py             # 主程序入口
 ├── README.md               # 项目说明文件
 └── requirements.txt        # Python依赖列表
 ```
 
-## 安装指南
+## 获取代码、权重和数据
+这两个私有仓库都需要读取权限。安装 Git LFS 后，在同一个父目录克隆它们。两个模型权重在代码仓库的 `models/` 下，实测点云、目标模型和图像在数据集仓库的 `data/` 下。
 
-1.  **克隆或下载项目**
+```bash
+git lfs install
+git clone https://github.com/Yuuu-05/bridge-limiter-registration-code.git
+git clone https://github.com/Yuuu-05/bridge-limiter-registration-dataset.git
+cd bridge-limiter-registration-code
+git lfs pull
+git -C ../bridge-limiter-registration-dataset lfs pull
+```
 
-2.  **创建并激活Python虚拟环境** (推荐)
-    ```bash
-    python -m venv venv
-    # Windows
-    .\venv\Scripts\activate
-    # macOS/Linux
-    source venv/bin/activate
-    ```
+从代码仓库根目录安装依赖并运行。项目默认使用 CPU。启用了交互可视化的配置需要图形桌面。PowerShell 示例：
 
-3.  **安装依赖项**
-    进入项目根目录，运行以下命令来安装所有必需的库：
-    ```bash
-    cd 点云配准验证
-    pip install -r requirements.txt
-    ```
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+$env:BRIDGE_DATA_DIR = (Resolve-Path "../bridge-limiter-registration-dataset/data").Path
+python -m src.main
+```
 
-## 使用方法
+macOS 或 Linux 下使用 `source .venv/bin/activate` 激活环境，在运行前设置 `export BRIDGE_DATA_DIR="$PWD/../bridge-limiter-registration-dataset/data"`。数据已放在代码仓库自己的 `data/` 下时，可直接使用默认路径。
 
-通过 `main.py` 脚本启动程序。程序支持通过命令行参数指定要处理的源点云数据所在的目录。
+主程序读取 `ruben回测_ALL`，默认目标为 `斜T梁CAD.ply`，检测器使用 `models/best_second.pt`。通过 `python -m src.backtest_main` 对 `ruben回测` 运行交互式回测。`src/config.py` 和 `src/config_fix.py` 保存路径、阈值及局部原点补偿参数。
 
-- **基本用法**:
-  ```bash
-  cd src
-  # 在 src 目录下运行
-  python -m src.main
-  ```
-
-- **配置文件说明**:
-  - 项目的所有关键参数都集中在 `src/config.py` 文件中，方便统一管理。
-  - **路径配置**: `TARGET_MODEL_FILE`, `BBOX_POSE_FILE`, `YOLO_MODEL_PATH` 等。
-  - **算法参数**: `VOXEL_SIZE`, `FITNESS_THRESHOLD`, `IOU_THRESHOLD` 等。
-  - 在运行前，请确保 `config.py` 中的路径指向正确的文件。
-
-程序将会循环处理指定输入目录下的每一个 `.ply` 文件，并为每一个文件执行完整的配准和验证流程。在处理结束时，会打印一份包含所有文件处理结果的总结报告。
-
-如需修改输入的点云文件路径，先将点云文件放到data文件夹中，再在config.py文件中添加路径
-    ```bash
-SOURCE_DATA_XXX = DATA_DIR / '文件名'
-    ```，最后在main.py中选择路径    ```bash
-    root_folder = config.SOURCE_DATA_XXX
-    ```
+## 历史版本和输出
+`archive/roi-cut/` 和 `archive/roi-fastV3/` 分别保存两个旧源码包的脚本、配置和说明，供对照历史算法。各版本共用的数据和模型保存在上述两个仓库中。当前入口位于顶层的 `src/`。`paper_figures/` 保存已有论文配图，私有数据集仓库的 `archive/` 保存历史验证结果及原始 CAD。

@@ -501,7 +501,7 @@ def main():
     print("=" * 50)
     
     # 使用指定的数据路径
-    specified_path = r"D:\终极版点云\点云配准验证_roi切割fastV2\data\ruben回测_ALL\2D对齐关\垫高正前方1.5m\004"
+    specified_path = config.SOURCE_DATA_ALL / "2D对齐关" / "垫高正前方1.5m" / "004"
     
     # 在指定目录下查找ply文件
     specified_dir = Path(specified_path)
