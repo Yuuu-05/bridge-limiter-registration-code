@@ -27,7 +27,7 @@ from src import config
 from src.utils.detector import get_global_detector
 from src.utils.frustum_roi_utils import FrustumROIGenerator, enhanced_crop_pcd_by_yolo_boxes
 from src.utils.geometry_utils import get_target_pcd_in_roi
-from src.utils.file_utils import find_png_in_same_dir
+from src.utils.file_utils import find_png_in_same_dir, read_point_cloud
 from src.core.robust_registration_optimized import robust_registration_with_yolo_guidance_fast
 from src.pipeline.session import build_target_index
 
@@ -44,7 +44,7 @@ class PaperFigureGenerator:
         self.detector = get_global_detector()
         
         # 加载目标点云
-        self.target_pcd_full = o3d.io.read_point_cloud(str(config.TARGET_MODEL_FILE))
+        self.target_pcd_full = read_point_cloud(str(config.TARGET_MODEL_FILE))
         self.target_pcd_cropped = get_target_pcd_in_roi(
             self.target_pcd_full, str(config.BBOX_POSE_FILE)
         )
@@ -139,7 +139,7 @@ class PaperFigureGenerator:
         print("\n=== 生成Frustum ROI视锥点云图像 ===")
         
         # 加载源点云
-        source_pcd = o3d.io.read_point_cloud(sample_data_path)
+        source_pcd = read_point_cloud(sample_data_path)
         if not source_pcd.has_points():
             print(f"❌ 源点云为空: {sample_data_path}")
             return None
@@ -243,7 +243,7 @@ class PaperFigureGenerator:
         print("\n=== 生成鲁棒配准结果图像 ===")
         
         # 加载并切割源点云
-        source_pcd = o3d.io.read_point_cloud(sample_data_path)
+        source_pcd = read_point_cloud(sample_data_path)
         png_path = find_png_in_same_dir(sample_data_path)
         
         if not png_path:

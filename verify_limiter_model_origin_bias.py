@@ -19,11 +19,12 @@ import json
 import numpy as np
 import open3d as o3d
 from pathlib import Path
+from src.config import DATA_DIR
+from src.utils.file_utils import read_point_cloud
 import copy
 
 # 配置路径
 PROJECT_ROOT = Path(__file__).resolve().parent
-DATA_DIR = PROJECT_ROOT / 'data'
 MODELS_DIR = PROJECT_ROOT / 'models'
 
 # 关键文件路径（按用户要求，不要搞错文件）
@@ -38,7 +39,7 @@ def load_beam_cad_model():
     if not CAD_MODEL_PATH.exists():
         raise FileNotFoundError(f"斜T梁CAD模型文件不存在: {CAD_MODEL_PATH}")
         
-    beam_model = o3d.io.read_point_cloud(str(CAD_MODEL_PATH))
+    beam_model = read_point_cloud(str(CAD_MODEL_PATH))
     if not beam_model.has_points():
         raise ValueError(f"斜T梁CAD模型文件为空")
     

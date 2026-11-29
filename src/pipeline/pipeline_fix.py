@@ -36,7 +36,7 @@ from ..core.robust_registration_optimized import (
     robust_registration_with_yolo_guidance_fast,
 )
 from ..utils.detector import YoloDetector, get_global_detector
-from ..utils.file_utils import find_png_in_same_dir
+from ..utils.file_utils import find_png_in_same_dir, read_point_cloud
 from ..utils.frustum_roi_utils import enhanced_crop_pcd_by_yolo_boxes
 from ..utils.geometry_utils import get_target_pcd_in_roi
 from ..utils.visualization_utils import display_pcds
@@ -147,7 +147,7 @@ def build_session() -> Session:
 
     target_file = getattr(config, 'TARGET_MODEL_FILE', 'data/斜T梁CAD.ply')
     log(f"    > Loading target point cloud: {target_file}")
-    target_pcd_full = o3d.io.read_point_cloud(str(target_file))
+    target_pcd_full = read_point_cloud(str(target_file))
     if not target_pcd_full.has_points():
         raise RuntimeError(
             f"Target point cloud '{target_file}' contains no points."
@@ -224,7 +224,7 @@ def process_one(ply_path: str, session: Session) -> Result:
     ply_display = os.path.relpath(ply_path)
     log(f"\nProcessing source point cloud: {ply_display}")
 
-    source_pcd_full = o3d.io.read_point_cloud(ply_path)
+    source_pcd_full = read_point_cloud(ply_path)
     if not source_pcd_full.has_points():
         log("    [WARN] Source cloud is empty, skipping.")
         return _empty_result(ply_path, "SKIPPED_EMPTY")

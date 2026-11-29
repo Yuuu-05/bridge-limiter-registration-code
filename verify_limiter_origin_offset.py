@@ -11,11 +11,12 @@ import json
 import numpy as np
 import open3d as o3d
 from pathlib import Path
+from src.config import DATA_DIR
+from src.utils.file_utils import read_point_cloud
 import copy
 
 # 配置路径
 PROJECT_ROOT = Path(__file__).resolve().parent
-DATA_DIR = PROJECT_ROOT / 'data'
 MODELS_DIR = PROJECT_ROOT / 'models'
 
 # 文件路径
@@ -25,7 +26,7 @@ BBOX_CONFIG_PATH = MODELS_DIR / 'CAD_bounding_boxes.json'
 def load_cad_model():
     """加载斜T梁CAD模型"""
     print(f"加载CAD模型: {CAD_MODEL_PATH}")
-    pcd = o3d.io.read_point_cloud(str(CAD_MODEL_PATH))
+    pcd = read_point_cloud(str(CAD_MODEL_PATH))
     if not pcd.has_points():
         raise ValueError(f"CAD模型文件为空: {CAD_MODEL_PATH}")
     

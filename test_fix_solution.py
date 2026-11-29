@@ -11,6 +11,7 @@ import json
 import numpy as np
 import open3d as o3d
 from pathlib import Path
+from src.utils.file_utils import read_point_cloud
 
 # 添加src路径
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -118,7 +119,7 @@ def visualize_bbox_comparison():
         from src.pipeline.pipeline_fix import _build_bbox_meshes_fixed as fixed_build
         
         # 加载目标点云
-        target_pcd = o3d.io.read_point_cloud(str(config.TARGET_MODEL_FILE))
+        target_pcd = read_point_cloud(str(config.TARGET_MODEL_FILE))
         if not target_pcd.has_points():
             print("⚠️ 目标点云加载失败，跳过可视化")
             return False
